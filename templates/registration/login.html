@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Log In | The Sugar Jar{% endblock %}
+
+{% block content %}
+<section class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-5">
+        <div class="sugar-card p-4 p-md-5">
+            <h1 class="h3 mb-3 text-center">Welcome Back</h1>
+            <p class="text-muted small text-center mb-4">Log in to manage your sweet tasting and party box bookings.</p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger" role="alert">
+                        {% for error in form.non_field_errors %}
+                            <p class="mb-0">{{ error }}</p>   
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="mb-3">
+                    <label for="id_username" class="form-label fw-semibold">Username</label>
+                    <input type="text" name="username" id="id_username" class="form-control" required autofocus>
+                </div>
+
+                <div class="mb-4">
+                    <label for="id_password" class="form-label fw-semibold">Password</label>
+                    <input type="password" name="password" id="id_password" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-berry w-100">Log In</button>
+            </form>
+              
+
+            <p class="text-center small mt-4 mb-0">
+                Don&apos;t have an account yet? <a href="{% url 'register' %}">Register here</a>.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+
+
