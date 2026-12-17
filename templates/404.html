@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | The Sugar Jar{% endblock %}
+
+{% block content %}
+<section class="text-center py-5">
+    <div class="sugar-card p-5 mx-auto" style="max-width: 600px;">
+        <h1 class="display-4 mb-3">404</h1>
+        <h2 class="h4 mb-3">Oops! That sweet jar is empty.</h2>
+        <p class="mb-4">The page you are looking for does not exist or may have been moved.</p>
+        <a href="{% url 'home' %}" class="btn btn-berry px-4">Return to Home</a>
+    </div>
+</section>
+{% endblock %}

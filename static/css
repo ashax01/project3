@@ -1,0 +1,109 @@
+/* ==========================================================================
+   The Sugar Jar — Custom Stylesheet
+   Palette & Fonts aligned with README.md Surface Plane
+   ========================================================================== */
+
+:root {
+    --bg-cream: #FFFDF9;
+    --brand-berry: #C2185B;
+    --brand-berry-dark: #9C1248;
+    --brand-plum: #2D142C;
+    --text-charcoal: #222222;
+    --card-border: #EADCE6;
+}
+
+/* Global Typography & Layout */
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-charcoal);
+    font-family: 'Open Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, .navbar-brand {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+}
+
+main {
+    flex: 1;
+}
+
+/* Navigation & Footer */
+.sugar-navbar,
+.sugar-footer {
+    background-color: var(--brand-plum);
+    color: #FFFFFF;
+}
+
+.sugar-navbar .nav-link {
+    color: #F8EBF4;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.sugar-navbar .nav-link:hover,
+.sugar-navbar .nav-link:focus {
+    color: #FFB3D1;
+}
+
+/* Hero Banner */
+.hero-section {
+    background: linear-gradient(135deg, #2D142C 0%, #591C47 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 3rem 2rem;
+}
+
+/* Buttons (WCAG AA High Contrast) */
+.btn-berry {
+    background-color: var(--brand-berry);
+    border-color: var(--brand-berry);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.btn-berry:hover,
+.btn-berry:focus {
+    background-color: var(--brand-berry-dark);
+    border-color: var(--brand-berry-dark);
+    color: #FFFFFF;
+}
+
+.btn-outline-berry {
+    border: 2px solid var(--brand-berry);
+    color: var(--brand-berry);
+    font-weight: 600;
+}
+
+.btn-outline-berry:hover,
+.btn-outline-berry:focus {
+    background-color: var(--brand-berry);
+    color: #FFFFFF;
+}
+
+/* Package & Booking Cards
+   Credit: Hover lift transitions adapted from the W3Schools CSS Transitions
+   Source: https://w3schools.com */
+.sugar-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sugar-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(45, 20, 44, 0.1);
+}
+
+.price-badge {
+    background-color: #FCE4EC;
+    color: var(--brand-berry-dark);
+    font-weight: 700;
+    padding: 0.35rem 0.85rem;
+    border-radius: 50px;
+    display: inline-block;
+}
