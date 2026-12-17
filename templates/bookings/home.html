@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Home &amp; Packages | The Sugar Jar{% endblock %}
+
+{% block content %}
+<section class="hero-section text-center mb-5">
+    <h1 class="display-5 mb-3">Handcrafted Sweet Tasting &amp; Party Boxes</h1>
+    <p class="lead mx-auto mb-4" style="max-width: 680px;">
+        Reserve a private sweet tasting table in our lounge or schedule a custom pick-and-mix party box collection for your next celebration.
+    </p>
+    {% if user.is_authenticated %}
+        <a href="{% url 'create_booking' %}" class="btn btn-berry btn-lg px-4">Book Your Slot Now</a>
+    {% else %}
+        <a href="{% url 'register' %}" class="btn btn-berry btn-lg px-4 me-2">Create an Account</a>
+        <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-4">Log In</a>
+    {% endif %}
+</section>
+
+<section aria-labelledby="packages-heading">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 id="packages-heading" class="h3 mb-0">Our Tasting &amp; Party Packages</h2>
+    </div>
+
+    {% if packages %}
+        <div class="row g-4">
+            {% for package in packages %}
+                <div class="col-12 col-md-6 col-lg-4">
+                    <article class="sugar-card h-100 p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h3 class="h5 mb-0">{{ package.name }}</h3>
+                            <span class="price-badge">&pound;{{ package.price }}</span>
+                        </div>
+                        <p class="flex-grow-1">{{ package.description }}</p>
+                        <ul class="list-unstyled small text-muted mb-4">
+                            <li><strong>Serves:</strong> Up to {{ package.serves_guests }} guests</li>
+                            <li><strong>Dietary:</strong> {{ package.dietary_info }}</li>
+                        </ul>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'create_booking' %}" class="btn btn-berry w-100">Book This Package</a>
+                        {% else %}
+                            <a href="{% url 'login' %}" class="btn btn-outline-berry w-100">Log In to Book</a>
+                        {% endif %}
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="sugar-card p-4 text-center">
+            <p class="mb-0">Sweet packages are being updated. Please check back shortly or log into the admin panel to add packages.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
