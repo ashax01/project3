@@ -133,3 +133,10 @@ def delete_booking(request, booking_id):
         'bookings/confirm_delete.html',
         {'booking': booking}
     )
+
+
+
+
+def custom_404(request, exception):
+    """Render custom 404 error page for broken or non-existent URLs."""
+    return render(request, '404.html', status=404)
