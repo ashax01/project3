@@ -1,6 +1,6 @@
 from pathlib import Path
 import os
-# Credit: dj-database-url package used to parse Heroku Postgres URLs
+# Credit: dj-database-url package used to parse PostgreSQL URLs
 # Source: https://pypi.org
 import dj_database_url
 
@@ -16,11 +16,8 @@ SECRET_KEY = os.environ.get("SECRET_KEY")
 # Automatically disable DEBUG in production when env.py is absent
 DEBUG = os.path.isfile("env.py")
 
-
-
 ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".onrender.com"]
-CSRF_TRUSTED_ORIGINS = ["https://dashboard.render.com/d/dpg-dcint6jncjis73ej19r0-a"]
-
+CSRF_TRUSTED_ORIGINS = ["https://*.onrender.com"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -34,7 +31,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    # Credit: WhiteNoise used to serve static files reliably on Heroku
+    # Credit: WhiteNoise used to serve static files reliably in production
     # Source: https://readthedocs.io
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -65,7 +62,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "sugar_jar.wsgi.application"
 
-# Switch to PostgreSQL on Heroku if DATABASE_URL exists, else use local SQLite
+# Switch to PostGreSQL on Render if DATABASE_URL exists, else use local SQLite
 if os.environ.get("DATABASE_URL"):
     DATABASES = {
         "default": dj_database_url.parse(os.environ.get("DATABASE_URL"))
@@ -110,12 +107,11 @@ TIME_ZONE = "Europe/London"
 USE_I18N = True
 USE_TZ = True
 
-
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# Redirect users smoothly after they've login and logout without needing Back button
+# Redirect users smoothly after logins and logout
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "my_bookings"
 LOGOUT_REDIRECT_URL = "home"

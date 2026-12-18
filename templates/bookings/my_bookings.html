@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings | The Sugar Jar{% endblock %}
+
+{% block content %}
+<section aria-labelledby="my-bookings-heading">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h1 id="my-bookings-heading" class="h2 mb-0">My Upcoming Bookings</h1>
+        <a href="{% url 'create_booking' %}" class="btn btn-berry">+ New Booking</a>
+    </div>
+
+    
+    {% if bookings %}
+        <div class="row g-4">
+            {% for booking in bookings %}
+                <div class="col-12 col-md-6">
+                    <article class="sugar-card p-4 h-100 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h2 class="h5 mb-0">{{ booking.package.name }}</h2>
+                            <span class="price-badge">&pound;{{ booking.package.price }}</span>
+                        </div>
+                        <p class="mb-1"><strong>Date:</strong> {{ booking.booking_date|date:"l, j F Y" }}</p>
+                        <p class="mb-1"><strong>Time Slot:</strong> {{ booking.get_time_slot_display }}</p>
+                        <p class="mb-2"><strong>Guests:</strong> {{ booking.guests }}</p>
+                        {% if booking.special_notes %}
+                            <p class="small text-muted mb-3"><strong>Notes:</strong> {{ booking.special_notes }}</p>
+                        {% endif %}
+                        <div class="mt-auto pt-3 border-top d-flex gap-2">
+                            <a href="{% url 'edit_booking' booking.id %}" class="btn btn-outline-berry btn-sm flex-grow-1">Edit Booking</a>
+                            <a href="{% url 'delete_booking' booking.id %}" class="btn btn-outline-danger btn-sm flex-grow-1">Cancel Booking</a>
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="sugar-card p-5 text-center">
+            <h2 class="h4 mb-2">You have no bookings yet</h2>
+            <p class="text-muted mb-4">Ready to plan a sweet tasting session or party box pickup?</p>
+            <a href="{% url 'create_booking' %}" class="btn btn-berry px-4">Book Your First Slot</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+
+

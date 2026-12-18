@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Cancel Booking | The Sugar Jar{% endblock %}
+
+{% block content %}
+<section class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="sugar-card p-4 p-md-5 text-center">
+            <h1 class="h3 mb-3">Cancel This Booking?</h1>
+            <p class="mb-4">
+                Are you sure you want to cancel your <strong>{{ booking.package.name }}</strong> reservation on
+                <strong>{{ booking.booking_date|date:"j F Y" }}</strong> at <strong>{{ booking.get_time_slot_display }}</strong>?
+            </p>
+            <form method="post" class="d-flex justify-content-center gap-3">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger px-4">Yes, Cancel Booking</button>
+                <a href="{% url 'my_bookings' %}" class="btn btn-outline-secondary px-4">Keep Booking</a>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
