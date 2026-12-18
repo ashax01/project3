@@ -16,9 +16,10 @@ SECRET_KEY = os.environ.get("SECRET_KEY")
 # Automatically disable DEBUG in production when env.py is absent
 DEBUG = os.path.isfile("env.py")
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".herokuapp.com"]
 
-CSRF_TRUSTED_ORIGINS = ["https://*.herokuapp.com"]
+
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".herokuapp.com", ".onrender.com"]
+CSRF_TRUSTED_ORIGINS = ["https://*.herokuapp.com", "https://*.onrender.com"]
 
 
 INSTALLED_APPS = [
