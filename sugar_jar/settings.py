@@ -18,6 +18,9 @@ DEBUG = os.path.isfile("env.py")
 
 ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".herokuapp.com"]
 
+CSRF_TRUSTED_ORIGINS = ["https://*.herokuapp.com"]
+
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
