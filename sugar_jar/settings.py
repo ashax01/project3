@@ -18,8 +18,8 @@ DEBUG = os.path.isfile("env.py")
 
 
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".herokuapp.com", ".onrender.com"]
-CSRF_TRUSTED_ORIGINS = ["https://*.herokuapp.com", "https://*.onrender.com"]
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".onrender.com"]
+CSRF_TRUSTED_ORIGINS = ["https://dashboard.render.com/d/dpg-dcint6jncjis73ej19r0-a"]
 
 
 INSTALLED_APPS = [
