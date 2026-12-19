@@ -14,7 +14,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get("SECRET_KEY")
 
 # Automatically disable DEBUG in production when env.py is absent
-DEBUG = os.path.isfile("env.py")
+DEBUG = True
 
 ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".onrender.com"]
 CSRF_TRUSTED_ORIGINS = ["https://*.onrender.com"]
