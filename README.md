@@ -1,4 +1,4 @@
-# The Sugar Jar — Sweet Tasting & Party Box Booking Portal
+# The Sugar Jar — Sweet Cart & Events Booking Portal
 
 **The Sugar Jar** is a full-stack Django web application that allows customers to browse artisan sweet tasting packages and book a tasting lounge slot or custom party box collection online. Users can register an account, create bookings with automatic double-booking prevention, and view, edit, or cancel their reservations.
 
